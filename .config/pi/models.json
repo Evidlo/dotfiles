@@ -48,7 +48,7 @@
     "lumen": {
       "baseUrl": "https://lumen.computes.illinois.edu/v1",
       "api": "openai-completions",
-      "apiKey": "!cat ~/.config/opencode/lumen_key",
+      "apiKey": "!cat ~/.local/pi/lumen_key",
       "models": [
         {
           "id": "qwen3-coder-next",

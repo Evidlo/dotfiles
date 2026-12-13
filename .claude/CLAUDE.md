@@ -5,6 +5,9 @@ Instead write code that handles multiple conditions simultaneously (e.g. cast nu
 
 Avoid adding comments which read as responses to issues raised in a session.  Comments should stand on their own in context.
 
+- <= 90 character lines
+- Google-style docstrings
+
 # Tooling
 
 When making commits/commit messages, be sure to check `git diff` output to see what has actually been committed already.  The user may have already committed some of your changes.
