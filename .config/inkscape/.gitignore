@@ -1,0 +1,8 @@
+# machine-local state rewritten by Inkscape on every run
+preferences.xml
+cphistory.xml
+dialogs-state*.ini
+extension-errors.log
+fontcollections/recently_used_fonts.log
+*.disabled_extension/
+__pycache__/
