@@ -220,6 +220,7 @@ def every_300s():
         interface = get_default_interface()
         data['claude'] = subprocess.run('claude_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
         data['openrouter'] = subprocess.run('secret_openrouter_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
+        data['lumen'] = subprocess.run('secret_lumen_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
         yield
 
 def emit_data():
@@ -228,6 +229,7 @@ def emit_data():
         music_str = f"{data['music_title']} - {data['music_artist']}"
         j += [{'color': '#ffffff', 'full_text': music_str}]
     j += [
+        {'color': '#ff5f05', 'full_text': data['lumen']},
         {'color': '#6363e9', 'full_text': data['openrouter']},
         {'color': '#d77757', 'full_text': data['claude']},
         {'color': '#ffff00', 'full_text': data['address']},
@@ -245,6 +247,7 @@ if __name__ == '__main__':
     data = {
         'address': '', 'mins_used': '', 'rate_down': '', 'rate_up': '', 'datetime': '',
         'batt_color': '', 'batt_level': '', 'cpu_temp': '', 'claude': '', 'openrouter': '',
+        'lumen': '',
     }
     interface = get_default_interface()
 
