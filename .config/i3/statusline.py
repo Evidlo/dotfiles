@@ -5,10 +5,13 @@ import time
 import sys
 from datetime import datetime
 import socket
+from pathlib import Path
 from operator import attrgetter
 import json
 import subprocess
 import re
+import requests
+from contextlib import suppress
 
 # thanks to https://stackoverflow.com/questions/166506/finding-local-ip-addresses-using-pythons-stdlib
 def get_ip():
@@ -124,6 +127,22 @@ def get_music():
         return (None, None)
     return (title_result.stdout.decode('utf8').rstrip(), artist_result.stdout.decode('utf8').rstrip())
 
+def get_llm_usage(url, keypath):
+    """Fetch LLM usage from various providers and return specified usage fields
+
+    Args:
+        url (str): usage endpoint
+        keypath (str): path to provider api key
+
+    Returns:
+        dict
+    """
+    key = Path(keypath).expanduser().read_text().strip()
+    response = requests.get(url, headers={'Authorization': f'Bearer {key}'})
+    response.raise_for_status()
+    return response.json()
+
+
 class Timer:
     def __init__(self, callback, period):
         # callback generator
@@ -218,10 +237,34 @@ def every_300s():
     global interface, data
     while True:
         interface = get_default_interface()
-        data['claude'] = subprocess.run('claude_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
-        data['openrouter'] = subprocess.run('secret_openrouter_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
-        data['fanclub'] = subprocess.run('secret_fanclub_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
-        data['lumen'] = subprocess.run('secret_lumen_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
+        # with suppress(requests.RequestException, KeyError, ValueError):
+        with suppress():
+            data['claude'] = subprocess.run('claude_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
+            r = get_llm_usage(
+                'https://api.router.agentfan.club/api/usage/limits',
+                '~/secrets/llmkeys/fanclub_key',
+            )
+            fanclub_5h_pct = r['fiveHour']['usedPercent']
+            fanclub_1w_pct = r['weekly']['usedPercent']
+            fanclub_5h_ms = r['fiveHour']['resetsInMs']
+            fanclub_time = f'{round(fanclub_5h_pct/3.6e6)}:{round(fanclub_5h_pct/6e4)}'
+            data['fanclub'] = f'{fanclub_5h_pct:.0f}% ({fanclub_time}) {fanclub_1w_pct:.0f}%'
+
+            r = get_llm_usage(
+                'https://openrouter.ai/api/v1/credits',
+                '~/secrets/llmkeys/openrouter_key',
+            )
+            openrouter_usage = r['data']['total_usage']
+            openrouter_credits = r['data']['total_credits']
+            data['openrouter'] = f'${openrouter_usage:.2f}/{openrouter_credits:.2f}'
+
+            r = get_llm_usage(
+                'https://lumen.computes.illinois.edu/v1/usage',
+                '~/secrets/llmkeys/lumen_key',
+            )
+            lumen_coins = r['coins_available']
+            data['lumen'] = f'¢{lumen_coins:.2f}'
+
         yield
 
 def emit_data():
@@ -259,7 +302,7 @@ if __name__ == '__main__':
     timers = [Timer(every_1s, 1), Timer(every_30s, 30), Timer(every_300s, 300)]
     while True:
         try:
-            next_timer = min(timers, key=attrgetter('call_time'))
+            next_timer = min(timers)
             next_timer.sleep_and_run()
         except Exception as e:
             with open('/tmp/statusline.log', 'w') as f:
