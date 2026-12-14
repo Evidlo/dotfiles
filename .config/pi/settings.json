@@ -1,9 +1,18 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "hideThinkingBlock": true,
   "packages": [
-    "npm:pi-compact-display"
+    "npm:one-code-extension"
   ],
-  "defaultProvider": "lumen",
-  "defaultModel": "qwen3.8-flash"
+  "defaultProvider": "fanclub",
+  "defaultModel": "deepseek-v4.1-flash",
+  "outputPad": 0,
+  "extensions": [
+    "-builtin:tool-search",
+    "-builtin:mcp"
+  ],
+  "compaction": {
+    "keepRecentTokens": 0
+  },
+  "theme": "onecode"
 }

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "solidcraft": {
+      "command": "/home/evan/.local/bin/solidcraft-cli",
+      "args": ["mcp", "--allow-path", "~/SolidCraft-Agent"],
+      "timeout": 330,
+      "description": "SolidCraft parametric CAD: build/edit 3D parts with engine commands, measure, screenshot, export STEP/STL/3MF (mm, degrees, Z up). Bridges to the running app when it has its control channel on, else headless."
+    }
+  }
+}
