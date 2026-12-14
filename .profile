@@ -147,7 +147,7 @@ then
 fi
 if [ -d "$HOME/miniconda3" ]
 then
-    . "$HOME/miniconda/bin/activate"
+    . "$HOME/miniconda3/bin/activate"
 fi
 if [ -d "$HOME/resources/venv" ]
 then
