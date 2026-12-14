@@ -16,3 +16,5 @@ When testing code, do not generate long inline commands which require repeated p
 Use unicode characters instead of Latex when talking directly to the user.  e.g.  σ₁ instead of $\sigma_1$
 
 When rendering LaTeX for a web viewer: inline $…$ only renders if the body has a TeX marker (\, ^, _, {}) and is ≤59 chars — append ^{} to plain bodies (e.g. $ab^{}$) and use $$…$$ for longer expressions.
+
+Don't make Claude Artifacts.  Prefer local HTML files I can view in-browser directly.
