@@ -144,8 +144,7 @@
       "api": "openai-completions",
       "apiKey": "!cat ~/.local/pi/fanclub_key",
       "compat": {
-        "supportsDeveloperRole": false,
-        "maxTokensField": "max_tokens"
+        "supportsDeveloperRole": false
       },
       "models": [
         {

@@ -1,0 +1,65 @@
+{
+  "base": "charmtone-panther",
+
+  "primary": "#fb2874",
+  "secondary": "#e2c770",
+  "accent": "#fd971f",
+  "keyword": "#fb2874",
+
+  "fg_base": "#d6d6d4",
+  "fg_subtle": "#cfc0c5",
+  "fg_more_subtle": "#767679",
+  "fg_most_subtle": "#555556",
+
+  "bg_base": "#000000",
+  "bg_least_visible": "#151617",
+  "bg_less_visible": "#1d1f20",
+  "bg_most_visible": "#2d2e2e",
+
+  "on_primary": "#0c0c0c",
+  "separator": "#2d2e2e",
+
+  "destructive": "#e74c3c",
+  "destructive_subtle": "#ee8277",
+  "error": "#e74c3c",
+  "warning": "#e2c770",
+  "warning_subtle": "#c0a95e",
+  "attention": "#fd971f",
+  "busy": "#66d9ef",
+  "info": "#268bd2",
+  "info_more_subtle": "#8fa1b3",
+  "info_most_subtle": "#727280",
+  "success": "#b6e63e",
+  "success_more_subtle": "#9bc335",
+  "success_most_subtle": "#8fbf33",
+
+  "diff_insert_fg": "#9bc335",
+  "diff_delete_fg": "#b04a3e",
+
+  "yolo": "#e2c770",
+  "plan": "#9c91e4",
+  "plan_more_subtle": "#756cab",
+
+  "button": "#e2c770",
+  "button_subtle": "#1d1f20",
+  "button_inactive": "#2d2e2e",
+  "button_hovered": "#4e4e4e",
+
+  "ansi_black": "#151617",
+  "ansi_red": "#e74c3c",
+  "ansi_green": "#b6e63e",
+  "ansi_yellow": "#e2c770",
+  "ansi_blue": "#268bd2",
+  "ansi_magenta": "#fb2874",
+  "ansi_cyan": "#66d9ef",
+  "ansi_white": "#d6d6d4",
+
+  "ansi_bright_black": "#555556",
+  "ansi_bright_red": "#fd971f",
+  "ansi_bright_green": "#cbef6d",
+  "ansi_bright_yellow": "#eede9c",
+  "ansi_bright_blue": "#6aa8e0",
+  "ansi_bright_magenta": "#9c91e4",
+  "ansi_bright_cyan": "#8fe6f5",
+  "ansi_bright_white": "#ffffff"
+}
