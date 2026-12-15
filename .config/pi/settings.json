@@ -1,9 +1,17 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.0",
   "hideThinkingBlock": true,
   "packages": [
-    "npm:pi-compact-display"
+    "npm:one-code-extension"
   ],
   "defaultProvider": "lumen",
-  "defaultModel": "qwen3.8-flash"
+  "defaultModel": "qwen3.8-flash",
+  "outputPad": 0,
+  "extensions": [
+    "-builtin:tool-search",
+    "-builtin:mcp"
+  ],
+  "compaction": {
+    "keepRecentTokens": 0
+  }
 }

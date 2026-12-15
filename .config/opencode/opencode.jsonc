@@ -1,0 +1,226 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "custom": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (Local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3.8:27b": {
+          "name": "qwen3.8:27b",
+          "maxInputs": 32768,
+          "maxOutputs": 4096
+        }
+      }
+    },
+    "agentfanclub": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Agent Fan Club",
+      "options": {
+        "baseURL": "https://api.router.agentfan.club/inference/v1",
+        "apiKey": "{file:~/.local/pi/fanclub_key}"
+      },
+      "models": {
+        "deepseek-v4-flash": {
+          "name": "DeepSeek V4 Flash",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 511994,
+            "output": 128000
+          },
+          "cost": {
+            "input": 0.161857,
+            "output": 0.37146,
+            "cache_read": 0.161857,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "attachment": true,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 1048570,
+            "output": 384000
+          },
+          "cost": {
+            "input": 0.256856,
+            "output": 0.930653,
+            "cache_read": 0.256856,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "glm-5.3": {
+          "name": "GLM-5.3",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 524282,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.6607065,
+            "output": 2.124159,
+            "cache_read": 0.6607065,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "sarvam-105b": {
+          "name": "Sarvam 105B",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.05,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "glm5.3-flash": {
+          "name": "GLM-5.3 Flash",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 1000000,
+            "output": 16384
+          },
+          "cost": {
+            "input": 0.256856,
+            "output": 0.930653,
+            "cache_read": 0.256856,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "inkling-2-mini": {
+          "name": "Inkling 2 Mini",
+          "attachment": true,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5,
+            "cache_read": 0.05,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen3.8-flash": {
+          "name": "Qwen3.8 Flash",
+          "attachment": true,
+          "reasoning": false,
+          "tool_call": true,
+          "limit": {
+            "context": 262138,
+            "output": 131072
+          },
+          "cost": {
+            "input": 0.142798,
+            "output": 0.452902,
+            "cache_read": 0.142798,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B A3B",
+          "attachment": true,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 1048570,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.33,
+            "cache_read": 0.05,
+            "cache_write": 0
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
