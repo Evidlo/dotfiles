@@ -237,8 +237,7 @@ def every_300s():
     global interface, data
     while True:
         interface = get_default_interface()
-        # with suppress(requests.RequestException, KeyError, ValueError):
-        with suppress():
+        with suppress(requests.RequestException, KeyError, ValueError):
             data['claude'] = subprocess.run('claude_usage.sh', shell=True, capture_output=True).stdout.decode('utf8')
             r = get_llm_usage(
                 'https://api.router.agentfan.club/api/usage/limits',
@@ -246,8 +245,8 @@ def every_300s():
             )
             fanclub_5h_pct = r['fiveHour']['usedPercent']
             fanclub_1w_pct = r['weekly']['usedPercent']
-            fanclub_5h_ms = r['fiveHour']['resetsInMs']
-            fanclub_time = f'{round(fanclub_5h_pct/3.6e6)}:{round(fanclub_5h_pct/6e4)}'
+            fanclub_5h_hr, fanclub_5h_ms = divmod(r['fiveHour']['resetsInMs'], 3.6e6)
+            fanclub_time = f'{fanclub_5h_hr:.0f}:{fanclub_5h_ms/6e4:0>2.0f}'
             data['fanclub'] = f'{fanclub_5h_pct:.0f}% ({fanclub_time}) {fanclub_1w_pct:.0f}%'
 
             r = get_llm_usage(
